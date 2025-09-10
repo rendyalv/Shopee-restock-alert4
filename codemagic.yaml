@@ -1,0 +1,22 @@
+workflows:
+  monitor:
+    name: Shopee Restock Monitor
+    environment:
+      vars:
+        PYTHON_VERSION: "3.10"
+    scripts:
+      - name: Set up Python
+        script: |
+          sudo apt-get update
+          sudo apt-get install -y python3 python3-pip
+          python3 --version
+      - name: Install dependencies
+        script: |
+          pip3 install -r requirements.txt
+      - name: Run monitor
+        script: |
+          python3 enhanced_monitor.py <<EOF
+          run
+          EOF
+    artifacts:
+      - logs/monitor.log
